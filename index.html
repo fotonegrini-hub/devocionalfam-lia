@@ -19,8 +19,10 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
+        /* Modo claro (padrão) */
         body {
             background: linear-gradient(145deg, #f7f1e8 0%, #efe0d0 100%);
             font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
@@ -28,7 +30,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 20px 20px 90px 20px;
         }
 
         .card {
@@ -51,6 +53,7 @@
             padding: 1.5rem 1rem;
             text-align: center;
             color: white;
+            position: relative;
         }
 
         .header h1 {
@@ -74,6 +77,26 @@
             font-weight: bold;
             font-size: 0.8rem;
             margin-top: 12px;
+        }
+
+        /* Botão de tema */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 40px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            backdrop-filter: blur(4px);
+            color: white;
+            transition: 0.2s;
+        }
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.02);
         }
 
         .content {
@@ -134,27 +157,41 @@
             margin: 20px 0;
         }
 
+        /* Oração do dia */
+        .oracao {
+            background: #e3d9ce;
+            padding: 18px 20px;
+            border-radius: 32px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #2f2a24;
+            margin: 20px 0;
+            border-left: 6px solid #8b6946;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .oracao strong {
+            font-style: normal;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: #5d3a1a;
+        }
+
+        /* QR Code oculto */
         .qr-section {
             text-align: center;
             margin: 30px 0 20px;
             padding-top: 15px;
             border-top: 1px dashed #d4bfa5;
         }
-
+        #qrcode {
+            display: none;
+        }
         .qr-title {
             font-size: 0.9rem;
             font-weight: 600;
             color: #6b4c2c;
             margin-bottom: 12px;
-        }
-
-        #qrcode {
-            display: inline-flex;
-            justify-content: center;
-            background: white;
-            padding: 12px;
-            border-radius: 24px;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
         }
 
         .share-btn {
@@ -179,12 +216,48 @@
             transform: scale(0.97);
         }
 
+        /* Footer fixo */
         footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
             background: #f6ede3;
             text-align: center;
-            padding: 1rem;
-            font-size: 0.7rem;
+            padding: 0.8rem;
+            font-size: 0.75rem;
             color: #896e4a;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        footer a {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .developer {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .whatsapp-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background-color: #25D366;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-4.9-4-10.4-6.8z'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-4.9-4-10.4-6.8z'/%3E%3C/svg%3E") no-repeat center;
+            -webkit-mask-size: contain;
+            background-color: currentColor;
+        }
+        body.dark .whatsapp-icon {
+            background-color: #25D366;
         }
 
         @media (max-width: 500px) {
@@ -198,11 +271,72 @@
                 font-size: 1.3rem;
             }
         }
+
+        /* Modo escuro */
+        body.dark {
+            background: linear-gradient(145deg, #1e2a2a 0%, #0f1a1a 100%);
+        }
+        body.dark .card {
+            background: rgba(30, 30, 35, 0.96);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        body.dark .header {
+            background: #2e241f;
+        }
+        body.dark .date-badge {
+            background: #a5713c;
+            color: #f0e2d0;
+        }
+        body.dark .versiculo {
+            background: #2a2a22;
+            border-left-color: #e09d5e;
+            color: #eee6db;
+        }
+        body.dark .versiculo-ref {
+            color: #e0a36c;
+        }
+        body.dark .mensagem-titulo {
+            color: #efcd9b;
+            border-left-color: #e09d5e;
+        }
+        body.dark .reflexao {
+            background: #26221c;
+            color: #e2dcd2;
+        }
+        body.dark .motivacao {
+            background: #3c3228;
+            color: #f5e5d3;
+        }
+        body.dark .oracao {
+            background: #3b3126;
+            color: #f0e6d8;
+            border-left-color: #c69054;
+        }
+        body.dark .oracao strong {
+            color: #e9bc8b;
+        }
+        body.dark .qr-section {
+            border-top-color: #5f4d3a;
+        }
+        body.dark .qr-title {
+            color: #e2bc89;
+        }
+        body.dark footer {
+            background: #231f1b;
+            color: #bb9b78;
+        }
+        body.dark .share-btn {
+            background: #128C7E;
+        }
+        body.dark .share-btn:hover {
+            background: #0a6b5f;
+        }
     </style>
 </head>
 <body>
 <div class="card">
     <div class="header">
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo escuro/claro">🌙</button>
         <h1>📖 Devocional em Família</h1>
         <p>Amor, união e propósito para casais e famílias</p>
         <div class="date-badge" id="dataAtual"></div>
@@ -216,24 +350,30 @@
         <div class="mensagem-titulo" id="tituloMsg">✨ Reflexão do Dia</div>
         <div class="reflexao" id="reflexaoTexto"></div>
         <div class="motivacao" id="motivacaoTexto"></div>
+        <div class="oracao" id="oracaoTexto">
+            <strong>🙏 Oração do Dia</strong>
+            <span id="oracaoConteudo"></span>
+        </div>
 
         <div class="qr-section">
             <div class="qr-title">📲 Compartilhe o devocional de hoje</div>
             <div id="qrcode"></div>
             <button class="share-btn" id="btnCompartilhar">📤 Compartilhar mensagem</button>
-            <p style="font-size: 11px; margin-top: 15px; color:#7e623e;">Escaneie o QR Code e receba a mensagem diária (sempre atualizada)</p>
+            <p style="font-size: 11px; margin-top: 15px; color:#7e623e;">Compartilhe a mensagem com sua família ou casal</p>
         </div>
     </div>
-    <footer>
-        🙏 Um devocional novo a cada manhã | Casal & Família
-    </footer>
 </div>
+<footer>
+    <div class="developer">
+        Desenvolvedor Daniel Negrini 
+        <span class="whatsapp-icon"></span> 
+        <a href="https://wa.me/5514996922983?text=Olá!%20Gostei%20do%20app%20devocional" target="_blank" rel="noopener noreferrer">14 99692-2983</a>
+    </div>
+</footer>
 
 <script>
     // ============================================================
-    // BANCO DE MENSAGENS (adicione quantas quiser)
-    // Cada objeto representa uma mensagem para um dia específico.
-    // O sistema vai repetir após o último dia (ciclo).
+    // BANCO DE MENSAGENS COM ORAÇÃO DO DIA
     // ============================================================
     const mensagensDevocionais = [
         {
@@ -241,60 +381,68 @@
             versiculo: "Portanto, todo aquele que ouve estas minhas palavras e as pratica é como um homem prudente que construiu a sua casa sobre a rocha.",
             referencia: "Mateus 7:24",
             reflexao: "Num relacionamento, as tempestades virão. Mas quando vocês constroem a casa (a família) sobre a obediência a Deus e ao amor mútuo, vocês permanecem firmes. Hoje, conversem sobre quais 'fundações' precisam ser reforçadas no seu lar.",
-            motivacao: "Família que ora unida, permanece unida! Dediquem 5 minutos para orar agradecendo pela graça de ter um ao outro."
+            motivacao: "Família que ora unida, permanece unida! Dediquem 5 minutos para orar agradecendo pela graça de ter um ao outro.",
+            oracao: "Senhor, ajuda-nos a edificar nossa casa sobre a Tua Rocha. Que cada decisão seja alicerçada no amor e na Tua Palavra. Amém."
         },
         {
             titulo: "O amor é paciente",
             versiculo: "O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha.",
             referencia: "1 Coríntios 13:4",
             reflexao: "Casamento e família exigem paciência em dobro. Quantas vezes respondemos com aspereza? Que tal hoje exercitar a paciência, ouvindo mais e reagindo com brandura?",
-            motivacao: "Surpreenda seu cônjuge com um gesto gentil inesperado. Pode ser um bilhete ou um abraço demorado."
+            motivacao: "Surpreenda seu cônjuge com um gesto gentil inesperado. Pode ser um bilhete ou um abraço demorado.",
+            oracao: "Pai, derrama o Teu amor paciente em nosso lar. Ensina-nos a ser bondosos e a suportar as diferenças com graça. Em nome de Jesus, amém."
         },
         {
             titulo: "Lâmpada para os pés",
             versiculo: "Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.",
             referencia: "Salmos 119:105",
             reflexao: "Quando as decisões em família parecem confusas, a Bíblia oferece direção. Façam um plano: leiam um versículo juntos toda noite antes de dormir.",
-            motivacao: "Alecione um versículo como tema da semana. Escrevam num papel e colem na geladeira."
+            motivacao: "Alecione um versículo como tema da semana. Escrevam num papel e colem na geladeira.",
+            oracao: "Deus, que a Tua Palavra seja luz em cada passo da nossa família. Guia-nos e ilumina nossas escolhas. Amém."
         },
         {
             titulo: "Suportai-vos uns aos outros",
             versiculo: "Suportai-vos uns aos outros, perdoai-vos mutuamente, caso alguém tenha queixa contra outrem. Assim como o Senhor vos perdoou, assim também perdoai vós.",
             referencia: "Colossenses 3:13",
             reflexao: "Nenhuma família é perfeita. O perdão é o cimento que une os tijolos quebrados. Reflita: há algo que você precisa perdoar ou pedir perdão dentro de casa?",
-            motivacao: "Hoje, faça uma 'oração do perdão' em casal. Liberem mágoas antigas e recomecem."
+            motivacao: "Hoje, faça uma 'oração do perdão' em casal. Liberem mágoas antigas e recomecem.",
+            oracao: "Senhor, assim como Tu nos perdoaste, ajuda-nos a perdoar uns aos outros. Cura as feridas do nosso lar e renova a nossa união. Amém."
         },
         {
             titulo: "Alegria no lar",
             versiculo: "Eis que os filhos são herança do Senhor, e o fruto do ventre, seu galardão.",
             referencia: "Salmos 127:3",
             reflexao: "Os filhos são presente, mas a rotina pode roubar a alegria. Proponha uma brincadeira em família, mesmo que breve. Riam juntos!",
-            motivacao: "Preparem juntos a refeição de hoje ou assistam a um filme cristão em família."
+            motivacao: "Preparem juntos a refeição de hoje ou assistam a um filme cristão em família.",
+            oracao: "Deus, agradecemos pelos filhos que nos deste. Enche nosso lar de alegria, riso e gratidão. Que o Teu amor transborde em cada abraço. Amém."
         },
         {
             titulo: "Marido e esposa, uma só carne",
             versiculo: "Já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe.",
             referencia: "Mateus 19:6",
             reflexao: "O inimigo gosta de semear divisão. Por isso, blindem seu relacionamento com diálogo diário e uma vida de oração em par.",
-            motivacao: "Combinem uma 'hora do diálogo' hoje à noite, sem celular, só vocês dois."
+            motivacao: "Combinem uma 'hora do diálogo' hoje à noite, sem celular, só vocês dois.",
+            oracao: "Pai, protege o nosso casamento. Que sejamos um só coração diante de Ti. Afasta toda divisão e fortalece nosso amor. Amém."
         },
         {
             titulo: "Confie no Senhor",
             versiculo: "Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento.",
             referencia: "Provérbios 3:5",
             reflexao: "Muitas ansiedades familiares vêm da tentativa de controlar tudo. Entreguem a Deus as finanças, os filhos e o futuro. Ele é fiel.",
-            motivacao: "Escreva três medos da sua família e ore por eles em grupo."
+            motivacao: "Escreva três medos da sua família e ore por eles em grupo.",
+            oracao: "Senhor, entregamos a Ti nossas ansiedades. Ajuda-nos a confiar plenamente, mesmo quando não entendemos. Cuida de cada detalhe da nossa família. Amém."
         },
         {
             titulo: "Instrui o menino",
             versiculo: "Ensina a criança no caminho em que deve andar, e ainda quando for velho não se desviará dele.",
             referencia: "Provérbios 22:6",
             reflexao: "Pais, o exemplo vale mais que palavras. Que legado espiritual vocês estão deixando hoje?",
-            motivacao: "Conte uma história bíblica para seus filhos antes de dormir (ou relembre um testemunho da família)."
+            motivacao: "Conte uma história bíblica para seus filhos antes de dormir (ou relembre um testemunho da família).",
+            oracao: "Deus, dá-nos sabedoria para ensinar Teus caminhos aos nossos filhos. Que eles cresçam vendo Jesus em nós. Amém."
         }
     ];
 
-    // Função que retorna a mensagem baseada no dia do ano (ciclo contínuo)
+    // Função que retorna a mensagem baseada no dia do ano
     function obterMensagemDoDia() {
         const agora = new Date();
         const inicioAno = new Date(agora.getFullYear(), 0, 0);
@@ -311,7 +459,7 @@
         document.getElementById('dataAtual').innerHTML = `📅 ${dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1)}`;
     }
 
-    // Carregar mensagem na tela
+    // Carregar devocional + oração
     function carregarDevocional() {
         const mensagem = obterMensagemDoDia();
         document.getElementById('versiculoDia').innerHTML = `“${mensagem.versiculo}”`;
@@ -319,34 +467,36 @@
         document.getElementById('tituloMsg').innerHTML = `✨ ${mensagem.titulo}`;
         document.getElementById('reflexaoTexto').innerHTML = mensagem.reflexao;
         document.getElementById('motivacaoTexto').innerHTML = `💡 ${mensagem.motivacao}`;
+        document.getElementById('oracaoConteudo').innerHTML = mensagem.oracao;
         return mensagem;
     }
 
-    // Gerar QR Code com a URL atual (dinâmica)
+    // Gerar QR Code (oculto)
     function gerarQRCode() {
         const urlAtual = window.location.href;
         const container = document.getElementById('qrcode');
-        container.innerHTML = ""; // limpa antes
-        new QRCode(container, {
-            text: urlAtual,
-            width: 150,
-            height: 150,
-            colorDark: "#3e2a1a",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.L
-        });
+        if (container) {
+            container.innerHTML = "";
+            new QRCode(container, {
+                text: urlAtual,
+                width: 150,
+                height: 150,
+                colorDark: "#3e2a1a",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.L
+            });
+        }
     }
 
-    // Compartilhar (via Web Share API ou fallback)
+    // Compartilhar mensagem (incluindo a oração do dia)
     function compartilharMensagem() {
         const mensagem = obterMensagemDoDia();
-        const textoCompartilhar = `📖 Devocional de hoje: ${mensagem.titulo}\n\n${mensagem.versiculo} (${mensagem.referencia})\n\n${mensagem.reflexao}\n\n💪 Motivação: ${mensagem.motivacao}\n\nAcesse sempre: ${window.location.href}`;
+        const textoCompartilhar = `📖 Mensagem de hoje\n\n${mensagem.versiculo} (${mensagem.referencia})\n\n${mensagem.reflexao}\n\n💪 Motivação: ${mensagem.motivacao}\n\n🙏 Oração: ${mensagem.oracao}`;
         
         if (navigator.share) {
             navigator.share({
-                title: 'Devocional em Família',
+                title: 'Mensagem Devocional',
                 text: textoCompartilhar,
-                url: window.location.href,
             }).catch(() => alert('Compartilhamento cancelado.'));
         } else {
             navigator.clipboard.writeText(textoCompartilhar).then(() => {
@@ -357,18 +507,43 @@
         }
     }
 
-    // Evento de compartilhamento
-    document.getElementById('btnCompartilhar').addEventListener('click', compartilharMensagem);
+    // Alternância modo escuro/claro
+    function initTheme() {
+        const savedTheme = localStorage.getItem('devocional-theme');
+        const body = document.body;
+        const toggleBtn = document.getElementById('themeToggle');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark');
+            toggleBtn.innerHTML = '☀️';
+        } else {
+            body.classList.remove('dark');
+            toggleBtn.innerHTML = '🌙';
+        }
+    }
 
-    // Atualizar o layout ao carregar a página
+    function toggleTheme() {
+        const body = document.body;
+        const toggleBtn = document.getElementById('themeToggle');
+        if (body.classList.contains('dark')) {
+            body.classList.remove('dark');
+            localStorage.setItem('devocional-theme', 'light');
+            toggleBtn.innerHTML = '🌙';
+        } else {
+            body.classList.add('dark');
+            localStorage.setItem('devocional-theme', 'dark');
+            toggleBtn.innerHTML = '☀️';
+        }
+    }
+
+    // Eventos
     window.addEventListener('load', () => {
         exibirData();
         carregarDevocional();
-        gerarQRCode();   // QR code aponta para a URL exata do app (quando estiver online)
+        gerarQRCode();
+        initTheme();
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        document.getElementById('btnCompartilhar').addEventListener('click', compartilharMensagem);
     });
-
-    // Se a URL mudar por hash (caso use rotas), mas manteremos simples.
-    // Garantir que o QR seja atualizado caso venha a usar navegação SPA - porém já funciona.
 </script>
 </body>
 </html>
