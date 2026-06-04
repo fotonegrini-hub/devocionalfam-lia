@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Devocional em Família | Mensagem Diária</title>
+    <!-- Bibliotecas -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="manifest" href="data:application/manifest+json,{
+        \"name\":\"Devocional Família\",
+        \"short_name\":\"DevFam\",
+        \"start_url\":\".\",
+        \"display\":\"standalone\",
+        \"theme_color\":\"#F3E5F5\",
+        \"background_color\":\"#FFFFFF\"
+    }">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f7f1e8 0%, #efe0d0 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 5px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .header {
+            background: #5d3a1a;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 6px;
+        }
+
+        .date-badge {
+            background: #efb87e;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 60px;
+            color: #3e2a1a;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+
+        .content {
+            padding: 2rem 1.8rem;
+        }
+
+        .versiculo {
+            background: #fef7e0;
+            border-left: 8px solid #b96f2a;
+            padding: 1rem 1.2rem;
+            border-radius: 28px;
+            margin-bottom: 2rem;
+            font-style: italic;
+            color: #2c221b;
+        }
+
+        .versiculo-texto {
+            font-size: 1.25rem;
+            line-height: 1.45;
+            font-weight: 500;
+        }
+
+        .versiculo-ref {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #b96f2a;
+            text-align: right;
+        }
+
+        .mensagem-titulo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4a2c10;
+            margin: 1.5rem 0 0.75rem 0;
+            border-left: 4px solid #d48c46;
+            padding-left: 15px;
+        }
+
+        .reflexao {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2c3e2f;
+            margin-top: 0.8rem;
+            margin-bottom: 1.8rem;
+            background: #fffaf2;
+            padding: 18px;
+            border-radius: 28px;
+        }
+
+        .motivacao {
+            background: #e9dfd1;
+            padding: 15px 18px;
+            border-radius: 32px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #4c351c;
+            margin: 20px 0;
+        }
+
+        .qr-section {
+            text-align: center;
+            margin: 30px 0 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #d4bfa5;
+        }
+
+        .qr-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #6b4c2c;
+            margin-bottom: 12px;
+        }
+
+        #qrcode {
+            display: inline-flex;
+            justify-content: center;
+            background: white;
+            padding: 12px;
+            border-radius: 24px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+
+        .share-btn {
+            background: #25D366;
+            border: none;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .share-btn:hover {
+            background: #128C7E;
+            transform: scale(0.97);
+        }
+
+        footer {
+            background: #f6ede3;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.7rem;
+            color: #896e4a;
+        }
+
+        @media (max-width: 500px) {
+            .content {
+                padding: 1.5rem;
+            }
+            .versiculo-texto {
+                font-size: 1rem;
+            }
+            .mensagem-titulo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <h1>📖 Devocional em Família</h1>
+        <p>Amor, união e propósito para casais e famílias</p>
+        <div class="date-badge" id="dataAtual"></div>
+    </div>
+    <div class="content">
+        <div class="versiculo">
+            <div class="versiculo-texto" id="versiculoDia">“...”
+            </div>
+            <div class="versiculo-ref" id="referenciaDia"></div>
+        </div>
+        <div class="mensagem-titulo" id="tituloMsg">✨ Reflexão do Dia</div>
+        <div class="reflexao" id="reflexaoTexto"></div>
+        <div class="motivacao" id="motivacaoTexto"></div>
+
+        <div class="qr-section">
+            <div class="qr-title">📲 Compartilhe o devocional de hoje</div>
+            <div id="qrcode"></div>
+            <button class="share-btn" id="btnCompartilhar">📤 Compartilhar mensagem</button>
+            <p style="font-size: 11px; margin-top: 15px; color:#7e623e;">Escaneie o QR Code e receba a mensagem diária (sempre atualizada)</p>
+        </div>
+    </div>
+    <footer>
+        🙏 Um devocional novo a cada manhã | Casal & Família
+    </footer>
+</div>
+
+<script>
+    // ============================================================
+    // BANCO DE MENSAGENS (adicione quantas quiser)
+    // Cada objeto representa uma mensagem para um dia específico.
+    // O sistema vai repetir após o último dia (ciclo).
+    // ============================================================
+    const mensagensDevocionais = [
+        {
+            titulo: "Construindo sobre a Rocha",
+            versiculo: "Portanto, todo aquele que ouve estas minhas palavras e as pratica é como um homem prudente que construiu a sua casa sobre a rocha.",
+            referencia: "Mateus 7:24",
+            reflexao: "Num relacionamento, as tempestades virão. Mas quando vocês constroem a casa (a família) sobre a obediência a Deus e ao amor mútuo, vocês permanecem firmes. Hoje, conversem sobre quais 'fundações' precisam ser reforçadas no seu lar.",
+            motivacao: "Família que ora unida, permanece unida! Dediquem 5 minutos para orar agradecendo pela graça de ter um ao outro."
+        },
+        {
+            titulo: "O amor é paciente",
+            versiculo: "O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha.",
+            referencia: "1 Coríntios 13:4",
+            reflexao: "Casamento e família exigem paciência em dobro. Quantas vezes respondemos com aspereza? Que tal hoje exercitar a paciência, ouvindo mais e reagindo com brandura?",
+            motivacao: "Surpreenda seu cônjuge com um gesto gentil inesperado. Pode ser um bilhete ou um abraço demorado."
+        },
+        {
+            titulo: "Lâmpada para os pés",
+            versiculo: "Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.",
+            referencia: "Salmos 119:105",
+            reflexao: "Quando as decisões em família parecem confusas, a Bíblia oferece direção. Façam um plano: leiam um versículo juntos toda noite antes de dormir.",
+            motivacao: "Alecione um versículo como tema da semana. Escrevam num papel e colem na geladeira."
+        },
+        {
+            titulo: "Suportai-vos uns aos outros",
+            versiculo: "Suportai-vos uns aos outros, perdoai-vos mutuamente, caso alguém tenha queixa contra outrem. Assim como o Senhor vos perdoou, assim também perdoai vós.",
+            referencia: "Colossenses 3:13",
+            reflexao: "Nenhuma família é perfeita. O perdão é o cimento que une os tijolos quebrados. Reflita: há algo que você precisa perdoar ou pedir perdão dentro de casa?",
+            motivacao: "Hoje, faça uma 'oração do perdão' em casal. Liberem mágoas antigas e recomecem."
+        },
+        {
+            titulo: "Alegria no lar",
+            versiculo: "Eis que os filhos são herança do Senhor, e o fruto do ventre, seu galardão.",
+            referencia: "Salmos 127:3",
+            reflexao: "Os filhos são presente, mas a rotina pode roubar a alegria. Proponha uma brincadeira em família, mesmo que breve. Riam juntos!",
+            motivacao: "Preparem juntos a refeição de hoje ou assistam a um filme cristão em família."
+        },
+        {
+            titulo: "Marido e esposa, uma só carne",
+            versiculo: "Já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe.",
+            referencia: "Mateus 19:6",
+            reflexao: "O inimigo gosta de semear divisão. Por isso, blindem seu relacionamento com diálogo diário e uma vida de oração em par.",
+            motivacao: "Combinem uma 'hora do diálogo' hoje à noite, sem celular, só vocês dois."
+        },
+        {
+            titulo: "Confie no Senhor",
+            versiculo: "Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento.",
+            referencia: "Provérbios 3:5",
+            reflexao: "Muitas ansiedades familiares vêm da tentativa de controlar tudo. Entreguem a Deus as finanças, os filhos e o futuro. Ele é fiel.",
+            motivacao: "Escreva três medos da sua família e ore por eles em grupo."
+        },
+        {
+            titulo: "Instrui o menino",
+            versiculo: "Ensina a criança no caminho em que deve andar, e ainda quando for velho não se desviará dele.",
+            referencia: "Provérbios 22:6",
+            reflexao: "Pais, o exemplo vale mais que palavras. Que legado espiritual vocês estão deixando hoje?",
+            motivacao: "Conte uma história bíblica para seus filhos antes de dormir (ou relembre um testemunho da família)."
+        }
+    ];
+
+    // Função que retorna a mensagem baseada no dia do ano (ciclo contínuo)
+    function obterMensagemDoDia() {
+        const agora = new Date();
+        const inicioAno = new Date(agora.getFullYear(), 0, 0);
+        const diaDoAno = Math.floor((agora - inicioAno) / 86400000);
+        const indice = (diaDoAno - 1) % mensagensDevocionais.length;
+        return mensagensDevocionais[indice];
+    }
+
+    // Exibir data atual formatada
+    function exibirData() {
+        const hoje = new Date();
+        const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dataFormatada = hoje.toLocaleDateString('pt-BR', opcoes);
+        document.getElementById('dataAtual').innerHTML = `📅 ${dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1)}`;
+    }
+
+    // Carregar mensagem na tela
+    function carregarDevocional() {
+        const mensagem = obterMensagemDoDia();
+        document.getElementById('versiculoDia').innerHTML = `“${mensagem.versiculo}”`;
+        document.getElementById('referenciaDia').innerHTML = mensagem.referencia;
+        document.getElementById('tituloMsg').innerHTML = `✨ ${mensagem.titulo}`;
+        document.getElementById('reflexaoTexto').innerHTML = mensagem.reflexao;
+        document.getElementById('motivacaoTexto').innerHTML = `💡 ${mensagem.motivacao}`;
+        return mensagem;
+    }
+
+    // Gerar QR Code com a URL atual (dinâmica)
+    function gerarQRCode() {
+        const urlAtual = window.location.href;
+        const container = document.getElementById('qrcode');
+        container.innerHTML = ""; // limpa antes
+        new QRCode(container, {
+            text: urlAtual,
+            width: 150,
+            height: 150,
+            colorDark: "#3e2a1a",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L
+        });
+    }
+
+    // Compartilhar (via Web Share API ou fallback)
+    function compartilharMensagem() {
+        const mensagem = obterMensagemDoDia();
+        const textoCompartilhar = `📖 Devocional de hoje: ${mensagem.titulo}\n\n${mensagem.versiculo} (${mensagem.referencia})\n\n${mensagem.reflexao}\n\n💪 Motivação: ${mensagem.motivacao}\n\nAcesse sempre: ${window.location.href}`;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'Devocional em Família',
+                text: textoCompartilhar,
+                url: window.location.href,
+            }).catch(() => alert('Compartilhamento cancelado.'));
+        } else {
+            navigator.clipboard.writeText(textoCompartilhar).then(() => {
+                alert('📋 Mensagem copiada! Cole no WhatsApp ou onde desejar.');
+            }).catch(() => {
+                alert('Copie manualmente a mensagem abaixo:\n\n' + textoCompartilhar);
+            });
+        }
+    }
+
+    // Evento de compartilhamento
+    document.getElementById('btnCompartilhar').addEventListener('click', compartilharMensagem);
+
+    // Atualizar o layout ao carregar a página
+    window.addEventListener('load', () => {
+        exibirData();
+        carregarDevocional();
+        gerarQRCode();   // QR code aponta para a URL exata do app (quando estiver online)
+    });
+
+    // Se a URL mudar por hash (caso use rotas), mas manteremos simples.
+    // Garantir que o QR seja atualizado caso venha a usar navegação SPA - porém já funciona.
+</script>
+</body>
+</html>
